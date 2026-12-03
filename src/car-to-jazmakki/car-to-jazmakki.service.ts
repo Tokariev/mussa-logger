@@ -12,7 +12,9 @@ export class CarToJazmakkiService {
   ) {}
 
   createCarToJazmakki(carToJazmakki: any) {
-    const createCarToJazmakki = new this.carToJazmakkiModel(carToJazmakki);
+    // Each send is a new document: never reuse an `_id` sent by the caller
+    const { _id, __v, ...data } = carToJazmakki;
+    const createCarToJazmakki = new this.carToJazmakkiModel(data);
     return createCarToJazmakki.save();
   }
 

@@ -50,7 +50,9 @@ export class CarService {
   }
 
   async createCarDetailsRequest(car: ParseCarResponseDto) {
-    const createdCarDetailsRequest = new this.carDetailsRequestModel(car);
+    // Each request is a new document: never reuse an `_id` sent by the caller
+    const { _id, __v, ...data } = car as any;
+    const createdCarDetailsRequest = new this.carDetailsRequestModel(data);
     return createdCarDetailsRequest.save();
   }
 
